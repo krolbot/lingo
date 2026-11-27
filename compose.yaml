@@ -16,12 +16,8 @@ services:
     networks:
       - caddy
     volumes:
-      - lingo-data:/data
-      - lingo-models:/models
-
-volumes:
-  lingo-data:
-  lingo-models:
+      - ./data:/data
+      - ./models:/models
 
 networks:
   caddy:

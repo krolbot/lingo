@@ -54,7 +54,7 @@ renames the verified GGUF and starts llama.cpp bound only to container loopback.
 download progress and startup state. A partial file is removed on failure or restart; retry with the same
 button (downloads restart from the beginning); if the verified model failed to start, use
 «Повторить запуск» instead. The GGUF is **not in the image**: it persists in the
-`lingo-models` volume. Keep both `lingo-models` and `lingo-data` when recreating the container.
+`./models` bind-mounted directory. Keep both `./models` and `./data` when recreating the container.
 The default channel stays `remote` until an administrator changes it. The local channel returns 503
 until the model is ready; it never silently uses the remote endpoint. On a CPU-only host, model output
 is slower than the remote channel. Caddy
@@ -64,8 +64,8 @@ are set. Configure Caddy's HTTPS and access policy separately; this repository d
 domains or Caddy routes. A Caddy instance on a different Docker host cannot use this shared
 network directly and needs an explicitly configured private route instead.
 SQLite (including translation memory, reviews, glossary, and app token hashes) persists in the
-`lingo-data` volume. Back it up together with any glossary file you mount. `docker compose down -v`
-**deletes both** SQLite and the downloaded model.
+`./data` bind-mounted directory. Back it up together with any glossary file you mount. `docker compose down -v`
+does not remove these host directories; delete them only as an explicit data-destruction step.
 
 The application container runs as the unprivileged `node` user; `LINGO_LLM_URL` must be
 reachable **from inside the container** (a host's `127.0.0.1` is not the container's host). The
